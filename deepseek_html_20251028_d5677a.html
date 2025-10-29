@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Holywins - App Voluntários</title>
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --secondary: #3b82f6;
+            --light: #f0f9ff;
+            --dark: #1e40af;
+            --accent: #dc2626;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--light);
+            color: #334155;
+            line-height: 1.6;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--dark));
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::before {
+            content: "✝";
+            position: absolute;
+            font-size: 8rem;
+            opacity: 0.1;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+        
+        h1 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+            position: relative;
+        }
+        
+        .subtitle {
+            font-size: 1rem;
+            opacity: 0.9;
+            position: relative;
+        }
+        
+        .year-badge {
+            background: var(--secondary);
+            color: white;
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-weight: bold;
+            display: inline-block;
+            margin-top: 0.5rem;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            border-left: 4px solid var(--secondary);
+        }
+        
+        .card h2 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .card h2 i {
+            margin-right: 0.5rem;
+        }
+        
+        .timeline {
+            position: relative;
+            margin: 2rem 0;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 20px;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: var(--secondary);
+        }
+        
+        .timeline-item {
+            position: relative;
+            margin-bottom: 1.5rem;
+            padding-left: 50px;
+        }
+        
+        .timeline-time {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 40px;
+            height: 40px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.85rem;
+        }
+        
+        .timeline-content {
+            background: white;
+            padding: 1rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .stations-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .station-card {
+            background: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .station-card::before {
+            content: "✝";
+            position: absolute;
+            font-size: 4rem;
+            opacity: 0.05;
+            bottom: -10px;
+            right: -10px;
+        }
+        
+        .station-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .station-card h3 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            border-bottom: 2px solid var(--secondary);
+            padding-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+        
+        .station-image {
+            width: 100%;
+            height: 180px;
+            background-color: #f5f5f5;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .station-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .station-image-placeholder {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+            font-size: 0.9rem;
+            text-align: center;
+            padding: 0.5rem;
+        }
+        
+        .station-image-placeholder i {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .password {
+            background: var(--light);
+            padding: 0.5rem;
+            border-radius: 5px;
+            margin: 0.5rem 0;
+            font-weight: bold;
+            color: var(--accent);
+            border-left: 3px solid var(--accent);
+            font-size: 0.9rem;
+        }
+        
+        .activity-description {
+            background: #f8f9fa;
+            padding: 0.8rem;
+            border-radius: 5px;
+            margin: 0.5rem 0;
+            border-left: 3px solid var(--primary);
+        }
+        
+        .activity-description h4 {
+            color: var(--primary);
+            margin-bottom: 0.3rem;
+            font-size: 0.95rem;
+        }
+        
+        .team-list {
+            list-style: none;
+        }
+        
+        .team-list li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .team-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 0.7rem 1.5rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 0.5rem;
+            transition: background 0.3s ease;
+        }
+        
+        .btn:hover {
+            background: var(--dark);
+        }
+        
+        .nav {
+            display: flex;
+            overflow-x: auto;
+            margin-bottom: 1.5rem;
+            background: white;
+            border-radius: 10px;
+            padding: 0.5rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        
+        .nav-item {
+            padding: 0.7rem 1.2rem;
+            white-space: nowrap;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: background 0.3s ease;
+            font-size: 0.9rem;
+        }
+        
+        .nav-item.active {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .section {
+            display: none;
+        }
+        
+        .section.active {
+            display: block;
+        }
+        
+        .ticket-info {
+            background: var(--light);
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            border-left: 4px solid var(--accent);
+        }
+        
+        .ticket-price {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--accent);
+        }
+        
+        .decoration-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+        
+        .decoration-item {
+            background: white;
+            padding: 1rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        
+        .decoration-item h4 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .info-item {
+            background: var(--light);
+            padding: 1rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary);
+        }
+        
+        .info-item h4 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .pending {
+            background: #fff3cd;
+            border-left-color: #ffc107;
+        }
+        
+        .confirmed {
+            background: #d1edff;
+            border-left-color: #0d6efd;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 1.5rem;
+            background: var(--dark);
+            color: white;
+            margin-top: 2rem;
+        }
+        
+        @media (max-width: 768px) {
+            .stations-grid, .decoration-grid, .info-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav {
+                flex-wrap: wrap;
+            }
+            
+            .timeline-time {
+                font-size: 0.75rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Holywins - App Voluntários</h1>
+        <p class="subtitle">Os Santos Vencem</p>
+        <div class="year-badge">Edição 2025</div>
+    </header>
+    
+    <div class="container">
+        <div class="nav">
+            <div class="nav-item active" data-target="programacao">Programação</div>
+            <div class="nav-item" data-target="brincadeiras">Brincadeiras</div>
+            <div class="nav-item" data-target="orientacoes">Orientações</div>
+            <div class="nav-item" data-target="infraestrutura">Infraestrutura</div>
+            <div class="nav-item" data-target="ingressos">Ingressos</div>
+            <div class="nav-item" data-target="decoracao">Decoração</div>
+            <div class="nav-item" data-target="voluntarios">Voluntários</div>
+            <div class="nav-item" data-target="equipe">Equipe</div>
+        </div>
+        
+        <!-- Seção Programação -->
+        <section id="programacao" class="section active">
+            <div class="card">
+                <h2>📅 Programação e Fluxos - 01 Novembro</h2>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-time">16h</div>
+                        <div class="timeline-content">
+                            <h3>Voluntários Equipe Brincadeiras</h3>
+                            <p>Todos os voluntários devem estar presentes para receber instruções finais.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-time">16h</div>
+                        <div class="timeline-content">
+                            <h3>Missa</h3>
+                            <p>Ofertório com doações das crianças (presentes para a Pastoral Social).</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-time">Após Missa</div>
+                        <div class="timeline-content">
+                            <h3>Acesso ao Evento</h3>
+                            <p><strong>Com ingresso:</strong> saída lado de Nossa Senhora e acesso direto ao evento.</p>
+                            <p><strong>Sem ingresso:</strong> entrada pela mesma portaria da festa junina para compra de ticket.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-time">17h</div>
+                        <div class="timeline-content">
+                            <h3>Bênção Inicial</h3>
+                            <p>No palco externo. Após a bênção, crianças entram no salão.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-time">17h10</div>
+                        <div class="timeline-content">
+                            <h3>Pico de Fluxo no Salão</h3>
+                            <p>Organizar filas e orientar distribuição pelas estações.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-time">20h</div>
+                        <div class="timeline-content">
+                            <h3>Apresentação das Crianças - 1ª Etapa</h3>
+                            <p>Na frente do palco.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-time">20h15</div>
+                        <div class="timeline-content">
+                            <h3>Apresentação - Templo Vivo</h3>
+                            <p>Apresentação artística do grupo Templo Vivo.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-time">20h30</div>
+                        <div class="timeline-content">
+                            <h3>Apresentação - Dança de Avivamento</h3>
+                            <p>Coreografia especial do grupo de dança.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-time">20h40</div>
+                        <div class="timeline-content">
+                            <h3>Apuração dos Votos - Melhor Fantasia</h3>
+                            <p>Responsabilidade dos catequistas.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-time">20h45</div>
+                        <div class="timeline-content">
+                            <h3>Apresentação - Grão de Trigo</h3>
+                            <p>Apresentação musical do grupo Grão de Trigo.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-time">21h</div>
+                        <div class="timeline-content">
+                            <h3>Apresentação - Crisma: Canto de Louvor</h3>
+                            <p>Canto final com o grupo de crisma.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-time">21h30</div>
+                        <div class="timeline-content">
+                            <h3>Divulgação do Prêmio de Melhor Fantasia</h3>
+                            <p>Anúncio dos vencedores do concurso de fantasias.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Seção Brincadeiras -->
+        <section id="brincadeiras" class="section">
+            <div class="card">
+                <h2>🎭 Brincadeiras e Estações</h2>
+                <p>Cada estação tem uma "senha" temática que deve ser explicada às crianças.</p>
+                
+                <div class="stations-grid">
+                    <div class="station-card">
+                        <h3>JARDIM DE SANTA TERESINHA</h3>
+                        <div class="station-image">
+                            <div class="station-image-placeholder">
+                                <i>🌹</i>
+                                <span>JARDIM DE SANTA TERESINHA</span>
+                                <small>CHUVA DE ROSAS</small>
+                            </div>
+                        </div>
+                        <div class="activity-description">
+                            <h4>Oficina de Flor de Papel</h4>
+                            <p>As crianças fazem rosas de papel, representando a "chuva de rosas" prometida por Santa Terezinha.</p>
+                        </div>
+                        <div class="password">Senha: "CHUVA DE ROSAS"</div>
+                        <p><strong>Catequese:</strong> Explicar a promessa de Santa Terezinha de fazer cair uma chuva de rosas (graças) sobre a Terra.</p>
+                        <p><strong>Capacidade:</strong> 10-12 crianças simultaneamente</p>
+                        <p><strong>Sugestão:</strong> Deixar algumas rosas parcialmente adiantadas para crianças menores.</p>
+                    </div>
+                    
+                    <div class="station-card">
+                        <h3>QUARTEL DE SÃO MIGUEL</h3>
+                        <div class="station-image">
+                            <div class="station-image-placeholder">
+                                <i>⚔️</i>
+                                <span>QUARTEL DE SÃO MIGUEL</span>
+                                <small>COM JESUS NO COMBATE!</small>
+                            </div>
+                        </div>
+                        <div class="activity-description">
+                            <h4>Escultura de Balão</h4>
+                            <p>Entrega de espadas e asas de balão, representando o Arcanjo Miguel como guerreiro celestial.</p>
+                        </div>
+                        <div class="password">Senha: "COM JESUS NO COMBATE!"</div>
+                        <p><strong>Catequese:</strong> Falar sobre São Miguel Arcanjo como protetor e guerreiro contra o mal.</p>
+                        <p><strong>Capacidade:</strong> 10-12 crianças simultaneamente</p>
+                    </div>
+                    
+                    <div class="station-card">
+                        <h3>OFICINA DE SÃO JOSÉ</h3>
+                        <div class="station-image">
+                            <div class="station-image-placeholder">
+                                <i>🛠️</i>
+                                <span>OFICINA DE SÃO JOSÉ</span>
+                                <small>CONSTRUINDO COMO SÃO JOSÉ</small>
+                            </div>
+                        </div>
+                        <div class="activity-description">
+                            <h4>Brincadeira de Massinha</h4>
+                            <p>Crianças modelam móveis e objetos com massinha, lembrando o ofício de carpinteiro de São José.</p>
+                        </div>
+                        <div class="password">Senha: "CONSTRUINDO COMO SÃO JOSÉ"</div>
+                        <p><strong>Catequese:</strong> Explicar que São José era carpinteiro e ensinou seu ofício a Jesus.</p>
+                        <p><strong>Capacidade:</strong> 10-12 crianças simultaneamente</p>
+                    </div>
+                    
+                    <div class="station-card">
+                        <h3>OFICINA DE SÃO LUCAS</h3>
+                        <div class="station-image">
+                            <div class="station-image-placeholder">
+                                <i>🎨</i>
+                                <span>OFICINA DE SÃO LUCAS</span>
+                                <small>PINTANDO COMO SÃO LUCAS</small>
+                            </div>
+                        </div>
+                        <div class="activity-description">
+                            <h4>Oficina de Colorir</h4>
+                            <p>Crianças pintarão santinhos, celebrando São Lucas como padroeiro dos artistas.</p>
+                        </div>
+                        <div class="password">Senha: "PINTANDO COMO SÃO LUCAS"</div>
+                        <p><strong>Catequese:</strong> Segundo a Sagrada Tradição foi ele quem pintou a primeira imagem de Nossa Senhora.</p>
+                        <p><strong>Capacidade:</strong> 10-12 crianças simultaneamente</p>
+                    </div>
+                    
+                    <div class="station-card">
+                        <h3>PÃO DE SANTO ANTÔNIO</h3>
+                        <div class="station-image">
+                            <div class="station-image-placeholder">
+                                <i>🍞</i>
+                                <span>PÃO DE SANTO ANTÔNIO</span>
+                                <small>SANTO ANTÔNIO DAVA PÃO A QUEM PRECISAVA</small>
+                            </div>
+                        </div>
+                        <div class="activity-description">
+                            <h4>Boca de Santo Antônio</h4>
+                            <p>Desafio: acertar 3 pãezinhos na boca do santo. Jogo similar ao "boca do palhaço", onde as crianças arremessam pãezinhos de tecido na boca de Santo Antônio.</p>
+                        </div>
+                        <div class="password">Senha: "SANTO ANTÔNIO DAVA PÃO A QUEM PRECISAVA"</div>
+                        <p><strong>Catequese:</strong> Explicar que Santo Antônio ajudou uma noiva mas não é casamenteiro, ele intercedeu por vários milagres entre eles a multiplicação dos pães no mosteiro onde morava.</p>
+                        <p><strong>Capacidade:</strong> 10-12 crianças simultaneamente</p>
+                    </div>
+                    
+                    <div class="station-card">
+                        <h3>PESCARIA DE SÃO PEDRO</h3>
+                        <div class="station-image">
+                            <div class="station-image-placeholder">
+                                <i>🎣</i>
+                                <span>PESCARIA DE SÃO PEDRO</span>
+                                <small>PESCANDO HOMENS COMO SÃO PEDRO</small>
+                            </div>
+                        </div>
+                        <div class="activity-description">
+                            <h4>Pescaria com Homenzinhos</h4>
+                            <p>Única atividade paga com prendas. Usa vara de pescar com homenzinhos de EVA, representando "pescar homens".</p>
+                        </div>
+                        <div class="password">Senha: "PESCANDO HOMENS COMO SÃO PEDRO"</div>
+                        <p><strong>Catequese:</strong> Explicar que Jesus chamou Pedro para ser "pescador de homens".</p>
+                        <p><strong>Capacidade:</strong> 10-12 crianças simultaneamente</p>
+                        <p><strong>Observação:</strong> Preparar para maior fila por ser paga e com prendas.</p>
+                    </div>
+                    
+                    <div class="station-card">
+                        <h3>ACERTE O GOLIAS</h3>
+                        <div class="station-image">
+                            <div class="station-image-placeholder">
+                                <i>🎯</i>
+                                <span>ACERTE O GOLIAS</span>
+                                <small>DAVI ACERTOU GOLIAS COM AJUDA DE DEUS</small>
+                            </div>
+                        </div>
+                        <div class="activity-description">
+                            <h4>Jogo de Estilingue</h4>
+                            <p>Crianças usam estilingue com bolinhas de isopor para acertar a testa do Golias (banner de 3m de altura).</p>
+                        </div>
+                        <div class="password">Senha: "DAVI ACERTOU GOLIAS COM AJUDA DE DEUS"</div>
+                        <p><strong>Catequese:</strong> Davi venceu Golias com a força de Deus. Nós também podemos vencer grandes desafios com a força de Deus.</p>
+                        <p><strong>Capacidade:</strong> 10-12 crianças simultaneamente</p>
+                        <p><strong>Localização:</strong> No canto esquerdo do pátio entre a janela da sacristia e o salão.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Seção Orientações -->
+        <section id="orientacoes" class="section">
+            <div class="card">
+                <h2>📋 Orientações aos Voluntários</h2>
+                
+                <h3>Janela Mais Tranquila</h3>
+                <p><strong>Horário:</strong> 19h30-20h30</p>
+                <p>Devido às apresentações a cada 10 minutos, este período tende a ser mais tranquilo para as estações de brincadeiras.</p>
+                
+                <h3>Senhas Temáticas</h3>
+                <p>Levar a sério as senhas: momento de catequese breve (conectar a senha ao santo/milagre).</p>
+                
+                <h3>Capacidade das Estações</h3>
+                <p>Cada estação comporta ~10-12 crianças simultaneamente. Manter fluxo contínuo.</p>
+                
+                <h3>Gestão de Filas</h3>
+                <p>Filas são normais: manter a calma. Quando houver pico, redirecionar para outras estações e convidar a retornar depois.</p>
+                
+                <h3>Pescaria de São Pedro</h3>
+                <p>Preparar para maior fila por ser paga e com prendas (controle de tickets).</p>
+                
+                <h3>Pagamentos</h3>
+                <p>Alimentação: cartão (mesmo sistema da festa junina).</p>
+                
+                <h3>Ação Social</h3>
+                <p>Cada criança leva presente embalado para doação à Pastoral Social (entrega no ofertório da missa das 16h).</p>
+                
+                <h3>Intercessão</h3>
+                <p><strong>Local:</strong> Sala da catequese</p>
+            </div>
+        </section>
+        
+        <!-- Seção Infraestrutura -->
+        <section id="infraestrutura" class="section">
+            <div class="card">
+                <h2>🏗️ Infraestrutura e Serviços</h2>
+                
+                <div class="info-grid">
+                    <div class="info-item pending">
+                        <h4>📋 Estrutura Básica</h4>
+                        <p><strong>Cadeira, Tenda, Palco, Som, Gerador</strong></p>
+                        <p><em>Aguardando resposta da prefeitura</em></p>
+                    </div>
+                    
+                    <div class="info-item confirmed">
+                        <h4>🚧 Rua Fechada</h4>
+                        <p><strong>Confirmado</strong></p>
+                    </div>
+                    
+                    <div class="info-item confirmed">
+                        <h4>🧹 Limpeza</h4>
+                        <p><strong>1 pessoa contratada</strong></p>
+                    </div>
+                    
+                    <div class="info-item confirmed">
+                        <h4>🛡️ Segurança</h4>
+                        <p><strong>Equipe contratada</strong></p>
+                    </div>
+                    
+                    <div class="info-item">
+                        <h4>🍽️ Alimentação</h4>
+                        <p><strong>Cardápio:</strong> Pastel, Churrasco, Pernil, Doces, Bebidas</p>
+                        <p><strong>Pagamento:</strong> Cartão (mesmo sistema da festa junina)</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Seção Ingressos -->
+        <section id="ingressos" class="section">
+            <div class="card">
+                <h2>🎫 Ingressos</h2>
+                
+                <div class="ticket-info">
+                    <p class="ticket-price">R$ 5,00</p>
+                    <p><strong>Venda antecipada:</strong> Pelo app Legacy</p>
+                    <p><strong>Venda no local:</strong> Na portaria (mesma da festa junina) direto na maquininha</p>
+                </div>
+                
+                <h3>Acesso ao Evento</h3>
+                <p><strong>Com ingresso:</strong> Saída lado de Nossa Senhora e acesso direto ao evento após a missa.</p>
+                <p><strong>Sem ingresso:</strong> Entrada pela mesma portaria da festa junina para compra de ticket.</p>
+            </div>
+        </section>
+        
+        <!-- Seção Decoração -->
+        <section id="decoracao" class="section">
+            <div class="card">
+                <h2>🎨 Decoração e Espaços</h2>
+                
+                <p>A decoração dá o clima da festa e nos mantém focados na santidade, tudo deve fazer referência ao "céu", criar encantamento e surpresas.</p>
+                
+                <div class="decoration-grid">
+                    <div class="decoration-item">
+                        <h4>Teto do Pátio e Tendas</h4>
+                        <p>Balões bubble com branco e guarda-chuvas de santinhos com luz de LED por dentro.</p>
+                    </div>
+                    
+                    <div class="decoration-item">
+                        <h4>Mesa Principal</h4>
+                        <p>De frente para os banheiros, com 3 painéis de fundo e 5 cilindros na frente. Mesas dos convidados cobertas com TNT azul e com a decoração das garrafas iluminadas e sem iluminação intercaladas.</p>
+                    </div>
+                    
+                    <div class="decoration-item">
+                        <h4>Painel Santos Teens</h4>
+                        <p>Na entrada do salão, composto com 5 balões bubble dourado.</p>
+                    </div>
+                    
+                    <div class="decoration-item">
+                        <h4>Espaço Carlo Acutis</h4>
+                        <p>Na entrada da festa, na frente da secretaria com painel de madeira e 2 bubbles dourado.</p>
+                    </div>
+                    
+                    <div class="decoration-item">
+                        <h4>Abraço de Jesus</h4>
+                        <p>No pátio perto do barco, preso no vidro.</p>
+                    </div>
+                    
+                    <div class="decoration-item">
+                        <h4>Corpo da Igreja</h4>
+                        <p>Espaço interativo onde as pessoas registram a presença pintando o dedo e colocando em uma cabeça (Cristo).</p>
+                    </div>
+                    
+                    <div class="decoration-item">
+                        <h4>Espaço São Pedro</h4>
+                        <p>Embaixo do barco - perto da porta.</p>
+                    </div>
+                    
+                    <div class="decoration-item">
+                        <h4>Coroa de Nossa Senhora</h4>
+                        <p>Embaixo do barco na ponta.</p>
+                    </div>
+                    
+                    <div class="decoration-item">
+                        <h4>Painel Todos os Santos</h4>
+                        <p>Do lado de fora perto do palco com bubble.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Seção Voluntários -->
+        <section id="voluntarios" class="section">
+            <div class="card">
+                <h2>👥 Voluntários</h2>
+                
+                <h3>Informações Gerais</h3>
+                <p>Os voluntários devem chegar às 16h para as orientações finais. Todos devem conhecer bem as estações onde atuarão.</p>
+                
+                <h3>Escalas</h3>
+                <p>As escalas serão distribuídas no dia do evento. Cada voluntário terá um período de atuação específico.</p>
+            </div>
+        </section>
+        
+        <!-- Seção Equipe -->
+        <section id="equipe" class="section">
+            <div class="card">
+                <h2>👥 Equipe de Organização</h2>
+                
+                <ul class="team-list">
+                    <li><strong>Decoração:</strong> Catequistas</li>
+                    <li><strong>Brincadeiras:</strong> time Acolhida - responsável Vyvian</li>
+                    <li><strong>Portaria:</strong> time Acolhida - responsável Marcelo</li>
+                    <li><strong>Caixas e sistema de cartões:</strong> Rener</li>
+                    <li><strong>Comes:</strong> Flávia</li>
+                    <li><strong>Coordenação Geral:</strong> Rener e Flávia</li>
+                </ul>
+            </div>
+        </section>
+    </div>
+    
+    <footer>
+        <p>Holywins (Os Santos Vencem) - Edição 2025 | App para Voluntários</p>
+    </footer>
+
+    <script>
+        // Navegação entre seções
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.addEventListener('click', function() {
+                // Remove classe active de todos os itens
+                document.querySelectorAll('.nav-item').forEach(nav => {
+                    nav.classList.remove('active');
+                });
+                
+                // Adiciona classe active ao item clicado
+                this.classList.add('active');
+                
+                // Oculta todas as seções
+                document.querySelectorAll('.section').forEach(section => {
+                    section.classList.remove('active');
+                });
+                
+                // Mostra a seção correspondente
+                const target = this.getAttribute('data-target');
+                document.getElementById(target).classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>
